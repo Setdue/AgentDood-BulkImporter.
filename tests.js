@@ -404,12 +404,12 @@ async function runTests() {
         /* TEST 7 */
 
         await executeTest(
-            "50-Reel collection capacity is enforced",
+            "500-Reel collection capacity is enforced",
             async () => {
 
                 const urls = [];
 
-                for (let i = 1; i <= 51; i++) {
+                for (let i = 1; i <= 501; i++) {
 
                     urls.push(
                         `https://www.instagram.com/reel/BULK${String(i).padStart(3, "0")}/`
