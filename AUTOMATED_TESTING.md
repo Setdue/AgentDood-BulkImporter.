@@ -18,8 +18,8 @@ The project includes a custom browser-based testing system.
 4. Untrusted domains.
 5. Unsafe URL schemes.
 6. Selection counter.
-7. Collection capacity.
-8. Maximum batch selection.
+7. 500-Reel collection capacity.
+8. Maximum 50-Reel batch selection.
 9. Batch preparation.
 10. Batch status.
 11. Browser persistence.
