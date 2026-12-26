@@ -32,4 +32,4 @@ Initial functional tests: Passed according to development checkpoint.
 
 Security regression tests: Pending.
 
-Automated browser tests: Planned.
+Automated browser tests: Implemented; execution pending verification.
