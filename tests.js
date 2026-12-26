@@ -420,8 +420,8 @@ async function runTests() {
                 submitURLs(urls.join("\n"));
 
                 assert(
-                    getReelCount() === 54,
-                    "Expected 54 total Reels in collection."
+                    getReelCount() === 500,
+                    "Collection should stop at 500 Reels."
                 );
 
             }
@@ -522,7 +522,7 @@ async function runTests() {
                 await loadApplication();
 
                 assert(
-                    getReelCount() === 54,
+                    getReelCount() === 500,
                     "Collection did not persist."
                 );
 
