@@ -90,16 +90,16 @@ See SECURITY.md.
 
 ## Development
 
-See DEVELOPMENT_LOG.md.
+See DEV_LOG.md.
 
 ## Testing
 
-See docs/TESTING.md and docs/AUTOMATED_TESTING.md.
+See TESTING.md and AUTOMATED_TESTING.md.
 
 ## Project Status
 
 Core collection and batch preparation features are implemented.
-Automated browser testing has been added.
+A browser-based automated test runner is included; its results must be run and verified before release.
 
 External Agent Dood submission remains planned.
 
