@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101522">
+
+    <title>Agent Dood | Automated Tests</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            min-height: 100vh;
+
+            background: #101522;
+            color: #F3F0E8;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #E8C985;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #A2AEC0;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: #171F2E;
+            border: 1px solid #293447;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: linear-gradient(
+                135deg,
+                #E8C985,
+                #A98442
+            );
+
+            color: #171717;
+            border: none;
+            border-radius: 8px;
+
+            padding: 13px 22px;
+
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            height: 8px;
+            background: #293447;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: #48C78E;
+            transition: width 0.2s;
+        }
+
+        .test-result {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+
+            padding: 13px 0;
+            border-bottom: 1px solid #293447;
+
+            font-size: 13px;
+        }
+
+        .passed {
+            color: #48C78E;
+        }
+
+        .failed {
+            color: #EF6464;
+        }
+
+        .pending {
+            color: #A2AEC0;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: #202B3D;
+            padding: 17px;
+            border-radius: 10px;
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 25px;
+        }
+
+        .summary-card span {
+            color: #A2AEC0;
+            font-size: 11px;
+        }
+
+        .note {
+            color: #A2AEC0;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        iframe {
+            display: none;
+        }
+
+        @media (max-width: 550px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AGENT DOOD / QA LAB</h1>
+
+    <p class="subtitle">
+        Automated testing and quality assurance system
+    </p>
+
+
+    <section class="panel">
+
+        <h2>Test Environment</h2>
+
+        <p class="note">
+            This test runner temporarily uses the application's
+            browser storage. Existing data is restored after
+            testing completes.
+        </p>
+
+        <button id="runTests">
+            Run Automated Tests
+        </button>
+
+        <div class="progress">
+            <div class="progress-fill"
+                 id="progressFill">
+            </div>
+        </div>
+
+        <p id="testStatus" class="note">
+            Waiting to start tests...
+        </p>
+
+    </section>
+
+
+    <section class="panel">
+
+        <h2>Test Results</h2>
+
+        <div class="summary">
+
+            <div class="summary-card">
+                <strong id="totalTests">0</strong>
+                <span>Total tests</span>
+            </div>
+
+            <div class="summary-card">
+                <strong id="passedTests">0</strong>
+                <span>Passed</span>
+            </div>
+
+            <div class="summary-card">
+                <strong id="failedTests">0</strong>
+                <span>Failed</span>
+            </div>
+
+        </div>
+
+        <div id="resultsList">
+            <p class="note">
+                Test results will appear here.
+            </p>
+        </div>
+
+    </section>
+
+
+    <section class="panel">
+
+        <h2>Application Information</h2>
+
+        <p class="note">
+            Application: Agent Dood Bulk Importer
+            <br>
+            Testing framework: Custom browser test runner
+            <br>
+            Test environment: Local browser
+            <br>
+            Batch capacity: 50
+            <br>
+            Testing type: Functional and regression testing
+        </p>
+
+    </section>
+
+</div>
+
+
+<iframe
+    id="applicationFrame"
+    title="Application under test">
+</iframe>
+
+
+<script src="tests.js" defer></script>
+
+</body>
+</html>
